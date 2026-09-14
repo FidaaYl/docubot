@@ -10,6 +10,7 @@
     "start": "node dist/index.js",
     "seed": "tsx scripts/seed-docs.ts",
     "test:rag": "tsx scripts/test-rag.ts",
+    "ask": "tsx scripts/ask-cli.ts",
     "deploy:commands": "tsx src/utils/deploy-commands.ts"
   },
   "repository": {

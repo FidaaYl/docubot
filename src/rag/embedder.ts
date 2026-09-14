@@ -77,7 +77,12 @@ export class DeterministicEmbedder implements IEmbedder {
 }
 
 export function createEmbedder(): IEmbedder {
-  if (config.GEMINI_API_KEY && config.AI_PROVIDER === 'gemini') {
+  const isRealGeminiKey =
+    config.GEMINI_API_KEY &&
+    config.GEMINI_API_KEY.trim().length > 10 &&
+    !config.GEMINI_API_KEY.includes('your_');
+
+  if (isRealGeminiKey && config.AI_PROVIDER === 'gemini') {
     logger.info('Using Google Gemini Embeddings (text-embedding-004)');
     return new GeminiEmbedder(config.GEMINI_API_KEY, config.GEMINI_EMBEDDING_MODEL);
   }

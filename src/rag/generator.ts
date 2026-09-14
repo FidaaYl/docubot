@@ -9,7 +9,12 @@ export class AnswerGenerator {
 
   constructor() {
     this.chatModel = config.GEMINI_CHAT_MODEL;
-    if (config.GEMINI_API_KEY && config.AI_PROVIDER === 'gemini') {
+    const isRealGeminiKey =
+      config.GEMINI_API_KEY &&
+      config.GEMINI_API_KEY.trim().length > 10 &&
+      !config.GEMINI_API_KEY.includes('your_');
+
+    if (isRealGeminiKey && config.AI_PROVIDER === 'gemini') {
       this.geminiClient = new GoogleGenerativeAI(config.GEMINI_API_KEY);
     }
   }
